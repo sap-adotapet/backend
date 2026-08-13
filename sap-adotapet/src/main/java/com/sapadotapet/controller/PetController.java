@@ -33,4 +33,9 @@ public class PetController {
     public Optional<PetEntity> getByIdPet(@PathVariable UUID id){
         return service.getByIdPet(id);
     }
+
+    @DeleteMapping("/{id}")
+    public void deleteByIdPet(@PathVariable UUID id){
+        service.deleteByIdPet(id);
+    }
 }
