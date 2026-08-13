@@ -5,7 +5,7 @@ import com.sapadotapet.model.entity.PetEntity;
 import com.sapadotapet.repository.PetJPARepository;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
+import java.util.*;
 
 @Service
 public class PetService {
@@ -31,5 +31,10 @@ public class PetService {
 
     public List<PetEntity> getAllPets(){
         return repository.findAll();
+    }
+
+    public Optional<PetEntity> getByIdPet(UUID id){
+        return Optional.of(repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Not Found Id")));
     }
 }
