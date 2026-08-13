@@ -5,6 +5,8 @@ import com.sapadotapet.model.entity.PetEntity;
 import com.sapadotapet.repository.PetJPARepository;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class PetService {
     private PetJPARepository repository;
@@ -25,5 +27,9 @@ public class PetService {
         PetEntity savedEntity = repository.save(entity);
 
         return savedEntity;
+    }
+
+    public List<PetEntity> getAllPets(){
+        return repository.findAll();
     }
 }
