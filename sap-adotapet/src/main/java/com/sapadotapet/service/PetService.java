@@ -38,6 +38,21 @@ public class PetService {
                 .orElseThrow(() -> new RuntimeException("Not Found Id")));
     }
 
+    public PetEntity patchPet(UUID id, PetRequest request){
+
+        PetEntity entity = repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Not Found Id"));
+
+        entity.update(
+                request.name(),
+                request.breed(),
+                request.age(),
+                request.description()
+        );
+
+        return repository.save(entity);
+    }
+
     public void deleteByIdPet(UUID id){
         repository.deleteById(id);
     }
