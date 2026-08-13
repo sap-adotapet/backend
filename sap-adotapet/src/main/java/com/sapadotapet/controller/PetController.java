@@ -7,6 +7,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("api/pets")
 public class PetController {
@@ -20,5 +22,10 @@ public class PetController {
     public ResponseEntity<PetEntity> createPet(@RequestBody PetRequest request){
         PetEntity response = service.create(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
+    }
+
+    @GetMapping
+    public List<PetEntity> getAllPet(){
+        return service.getAllPets();
     }
 }
