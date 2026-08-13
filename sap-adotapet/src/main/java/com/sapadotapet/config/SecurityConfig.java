@@ -24,6 +24,8 @@ public class SecurityConfig {
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers(HttpMethod.GET, "/api/pets/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/pets/**").permitAll()
+                        .requestMatchers(HttpMethod.PATCH, "/api/pets/**").permitAll()
+                        .requestMatchers(HttpMethod.DELETE, "/api/pets/**").permitAll()
                         .anyRequest().authenticated()
                  )
                  .build();
