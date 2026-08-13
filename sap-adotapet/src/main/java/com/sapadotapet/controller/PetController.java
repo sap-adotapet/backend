@@ -38,4 +38,10 @@ public class PetController {
     public void deleteByIdPet(@PathVariable UUID id){
         service.deleteByIdPet(id);
     }
+
+    @PatchMapping("/{id}")
+    public ResponseEntity<PetEntity> patchPet(@PathVariable UUID id, @RequestBody PetRequest request){
+        PetEntity response = service.patchPet(id, request);
+        return ResponseEntity.status(HttpStatus.OK).body(response);
+    }
 }
