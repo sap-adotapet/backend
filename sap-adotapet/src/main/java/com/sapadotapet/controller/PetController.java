@@ -7,7 +7,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
+import java.util.*;
 
 @RestController
 @RequestMapping("api/pets")
@@ -27,5 +27,10 @@ public class PetController {
     @GetMapping
     public List<PetEntity> getAllPet(){
         return service.getAllPets();
+    }
+
+    @GetMapping("/{id}")
+    public Optional<PetEntity> getByIdPet(@PathVariable UUID id){
+        return service.getByIdPet(id);
     }
 }
