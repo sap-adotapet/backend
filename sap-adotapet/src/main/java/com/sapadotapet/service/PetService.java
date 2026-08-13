@@ -37,4 +37,8 @@ public class PetService {
         return Optional.of(repository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Not Found Id")));
     }
+
+    public void deleteByIdPet(UUID id){
+        repository.deleteById(id);
+    }
 }
