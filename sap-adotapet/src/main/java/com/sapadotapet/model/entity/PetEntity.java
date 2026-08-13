@@ -30,4 +30,22 @@ public class PetEntity {
         this.age = age;
         this.description = description;
     }
+
+    public void update(String name, String breed, Integer age, String description) {
+        if (name != null) {
+            this.name = name;
+        }
+
+        if (breed != null) {
+            this.breed = breed;
+        }
+
+        if (age != null) {
+            this.age = age;
+        }
+
+        if (description != null) {
+            this.description = description;
+        }
+    }
 }
