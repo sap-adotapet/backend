@@ -6,6 +6,6 @@ public record PetRequest(
         UUID id,
         String name,
         String breed,
-        int age,
+        Integer age,
         String description
 ) {}
