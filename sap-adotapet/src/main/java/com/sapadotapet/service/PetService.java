@@ -3,6 +3,10 @@ package com.sapadotapet.service;
 import com.sapadotapet.model.dto.PetRequest;
 import com.sapadotapet.model.entity.PetEntity;
 import com.sapadotapet.repository.PetJPARepository;
+import com.sapadotapet.repository.PetPagination;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
@@ -10,9 +14,11 @@ import java.util.*;
 @Service
 public class PetService {
     private PetJPARepository repository;
+    private PetPagination pagination;
 
-    public PetService(PetJPARepository repository) {
+    public PetService(PetJPARepository repository, PetPagination pagination) {
         this.repository = repository;
+        this.pagination = pagination;
     }
 
     public PetEntity create(PetRequest request){
@@ -29,8 +35,8 @@ public class PetService {
         return savedEntity;
     }
 
-    public List<PetEntity> getAllPets(){
-        return repository.findAll();
+    public Page<PetEntity> getAllPets(Pageable pageable){
+        return pagination.findAll(pageable);
     }
 
     public Optional<PetEntity> getByIdPet(UUID id){
