@@ -1,5 +1,6 @@
 package com.sapadotapet.service;
 
+import com.sapadotapet.exception.authentication.PetNotFoundException;
 import com.sapadotapet.model.dto.PetRequest;
 import com.sapadotapet.model.entity.PetEntity;
 import com.sapadotapet.repository.PetJPARepository;
@@ -41,13 +42,13 @@ public class PetService {
 
     public Optional<PetEntity> getByIdPet(UUID id){
         return Optional.of(repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Not Found Id")));
+                .orElseThrow(() -> new PetNotFoundException("Pet not found with id: " + id)));
     }
 
     public PetEntity patchPet(UUID id, PetRequest request){
 
         PetEntity entity = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Not Found Id"));
+                .orElseThrow(() -> new PetNotFoundException("Pet not found with id: " + id));
 
         entity.update(
                 request.name(),
