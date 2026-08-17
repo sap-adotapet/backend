@@ -3,6 +3,7 @@ package com.sapadotapet.controller;
 import com.sapadotapet.model.dto.PetRequest;
 import com.sapadotapet.model.entity.PetEntity;
 import com.sapadotapet.service.PetService;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -25,8 +26,8 @@ public class PetController {
     }
 
     @GetMapping
-    public List<PetEntity> getAllPet(){
-        return service.getAllPets();
+    public List<PetEntity> getAllPet(Pageable pageable){
+        return service.getAllPets(pageable).getContent();
     }
 
     @GetMapping("/{id}")
